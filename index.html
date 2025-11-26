@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Math Practice — Arithmetic & Algebra</title>
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --line: rgba(255,255,255,.14);
+      --good: #2ee59d;
+      --bad: #ff5c7c;
+      --warn: #ffd36a;
+      --accent: #7aa7ff;
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --pad: 14px;
+      --tap: 48px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(122,167,255,.25), transparent 60%),
+        radial-gradient(900px 600px at 85% 30%, rgba(46,229,157,.18), transparent 55%),
+        radial-gradient(900px 900px at 55% 90%, rgba(255,92,124,.18), transparent 60%),
+        linear-gradient(180deg, #070b14, var(--bg));
+      padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+               max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    }
+
+    .wrap{ max-width: 980px; margin: 0 auto; display:flex; flex-direction:column; gap: 14px; }
+    header{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      padding: 10px 4px;
+    }
+    .title{
+      display:flex; flex-direction:column; gap: 6px;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(22px, 3.2vw, 34px);
+      letter-spacing: -.02em;
+      line-height: 1.1;
+    }
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-h{
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display:flex; justify-content:space-between; align-items:center; gap: 10px;
+      background: rgba(255,255,255,.04);
+    }
+    .card-h strong{ font-size: 14px; letter-spacing:.02em; color: var(--muted); font-weight: 700; }
+    .card-b{ padding: 16px; }
+
+    .row{ display:flex; gap: 10px; flex-wrap:wrap; align-items:center; }
+    .row > *{ flex: 1 1 auto; }
+    .row.tight > *{ flex: 0 0 auto; }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      white-space:nowrap;
+    }
+
+    label{
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      min-width: 210px;
+    }
+
+    select, input[type="number"], input[type="text"]{
+      height: var(--tap);
+      padding: 0 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(6,10,18,.55);
+      color: var(--text);
+      outline:none;
+      font-size: 16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    input[type="range"]{
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    .rangeLine{
+      display:flex; justify-content:space-between; color: var(--muted); font-size: 12px;
+      margin-top: -4px;
+    }
+
+    .btn{
+      height: var(--tap);
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+    }
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(122,167,255,.95), rgba(122,167,255,.65));
+      border-color: rgba(122,167,255,.55);
+      color: #071023;
+      box-shadow: 0 10px 28px rgba(122,167,255,.22);
+    }
+    .btn.good{
+      background: linear-gradient(180deg, rgba(46,229,157,.95), rgba(46,229,157,.62));
+      border-color: rgba(46,229,157,.55);
+      color: #052016;
+      box-shadow: 0 10px 28px rgba(46,229,157,.17);
+    }
+    .btn.bad{
+      background: rgba(255,92,124,.18);
+      border-color: rgba(255,92,124,.35);
+      color: var(--text);
+    }
+    .btn:active{ transform: translateY(1px); }
+
+    .problemBox{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .problem{
+      font-family: var(--mono);
+      font-size: clamp(22px, 3.8vw, 34px);
+      letter-spacing: .01em;
+      line-height: 1.2;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+    }
+    .hint{
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+      display:none;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px dashed rgba(255,255,255,.18);
+      background: rgba(255,255,255,.04);
+    }
+    .hint.show{ display:block; }
+
+    .feedback{
+      font-size: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      display:none;
+    }
+    .feedback.show{ display:block; }
+    .feedback.good{ border-color: rgba(46,229,157,.45); background: rgba(46,229,157,.08); }
+    .feedback.bad{ border-color: rgba(255,92,124,.45); background: rgba(255,92,124,.08); }
+    .feedback .small{ color: var(--muted); margin-top: 6px; }
+
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stat{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      border-radius: 16px;
+      padding: 12px 12px;
+      display:flex; flex-direction:column; gap:6px;
+      min-height: 64px;
+    }
+    .stat .k{ color: var(--muted); font-size: 12px; }
+    .stat .v{ font-size: 18px; font-weight: 800; letter-spacing:.01em; }
+
+    .ops{
+      display:flex; flex-wrap:wrap; gap: 10px;
+    }
+    .toggle{
+      flex: 0 0 auto;
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      min-height: var(--tap);
+      user-select:none;
+    }
+    .toggle input{ width: 18px; height: 18px; }
+    .note{
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.35;
+      margin-top: 10px;
+    }
+    .hr{
+      height:1px; background: var(--line); margin: 12px 0;
+    }
+    .kbd{
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+    }
+
+    .mini{
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title">
+      <h1>Math Practice</h1>
+      <p class="sub">Arithmetic + Basic Algebra • works offline • saves your streak</p>
+    </div>
+    <div class="row tight">
+      <span class="pill" id="pillMode">Mode: Arithmetic</span>
+      <span class="pill" id="pillDiff">Difficulty: 3/10</span>
+      <span class="pill" id="pillTime">Timer: Off</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- LEFT: practice -->
+    <section class="card">
+      <div class="card-h">
+        <strong>Practice</strong>
+        <div class="row tight">
+          <button class="btn" id="btnNew" title="New problem (N)">New</button>
+          <button class="btn" id="btnHint" title="Show hint (H)">Hint</button>
+          <button class="btn primary" id="btnCheck" title="Check answer (Enter)">Check</button>
+        </div>
+      </div>
+
+      <div class="card-b">
+        <div class="problemBox">
+          <div class="problem" id="problemText">Loading…</div>
+
+          <div class="row">
+            <label style="flex: 1 1 520px;">
+              Your answer
+              <input id="answerInput" inputmode="numeric" autocomplete="off" autocapitalize="off"
+                     placeholder="Type a number…" />
+            </label>
+            <button class="btn good" id="btnReveal" title="Reveal answer (R)">Reveal</button>
+          </div>
+
+          <div class="hint" id="hintBox"></div>
+          <div class="feedback" id="feedbackBox"></div>
+
+          <div class="note">
+            Shortcuts: <span class="kbd">Enter</span> check • <span class="kbd">N</span> new • <span class="kbd">H</span> hint • <span class="kbd">R</span> reveal
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: settings + stats -->
+    <aside class="card">
+      <div class="card-h">
+        <strong>Settings & Stats</strong>
+        <button class="btn bad" id="btnReset" title="Reset stats">Reset</button>
+      </div>
+      <div class="card-b">
+        <div class="row">
+          <label>
+            Mode
+            <select id="modeSelect">
+              <option value="arith">Arithmetic</option>
+              <option value="alg">Basic Algebra (solve for x)</option>
+              <option value="mix">Mixed</option>
+            </select>
+          </label>
+
+          <label>
+            Difficulty
+            <input id="diffRange" type="range" min="1" max="10" value="3" />
+            <div class="rangeLine"><span>Easy</span><span>Hard</span></div>
+          </label>
+        </div>
+
+        <div class="hr"></div>
+
+        <div id="arithOps">
+          <div class="mini">Arithmetic operations</div>
+          <div class="ops" style="margin-top:8px;">
+            <label class="toggle"><input type="checkbox" id="opAdd" checked /> Addition (+)</label>
+            <label class="toggle"><input type="checkbox" id="opSub" checked /> Subtraction (−)</label>
+            <label class="toggle"><input type="checkbox" id="opMul" checked /> Multiplication (×)</label>
+            <label class="toggle"><input type="checkbox" id="opDiv" checked /> Division (÷)</label>
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <label class="toggle" style="flex:1 1 260px;">
+              <input type="checkbox" id="allowNeg" />
+              Allow negative answers
+            </label>
+            <label class="toggle" style="flex:1 1 260px;">
+              <input type="checkbox" id="onlyIntDiv" checked />
+              Keep division answers as integers
+            </label>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="row">
+          <label class="toggle" style="flex: 1 1 260px;">
+            <input type="checkbox" id="timerOn" />
+            Timed mode (20s per question)
+          </label>
+          <div class="pill" id="timerPill">⏱ 20s</div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="k">Streak</div>
+            <div class="v" id="streakVal">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">Correct</div>
+            <div class="v" id="correctVal">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">Attempts</div>
+            <div class="v" id="attemptVal">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">Accuracy</div>
+            <div class="v" id="accVal">0%</div>
+          </div>
+        </div>
+
+        <p class="note" style="margin-top:12px;">
+          Tip: On iPad, you can add this page to your Home Screen:
+          Share → “Add to Home Screen”.
+        </p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+  // ------- Helpers -------
+  const $ = (id) => document.getElementById(id);
+  const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+  const choice = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const fmtMinus = (n) => (n < 0 ? "−" + Math.abs(n) : String(n));
+  const fmtSigned = (n) => (n < 0 ? " − " + Math.abs(n) : " + " + n);
+
+  function safeParseNumber(s){
+    if (typeof s !== "string") return null;
+    const t = s.trim().replaceAll("−","-");
+    if (!t) return null;
+    // Allow integers only for this trainer
+    if (!/^-?\d+$/.test(t)) return null;
+    const n = Number(t);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  // ------- Persistent Stats -------
+  const STORAGE_KEY = "math_practice_stats_v1";
+  const SETTINGS_KEY = "math_practice_settings_v1";
+
+  const state = {
+    settings: {
+      mode: "arith",
+      diff: 3,
+      ops: { add:true, sub:true, mul:true, div:true },
+      allowNeg: false,
+      onlyIntDiv: true,
+      timerOn: false,
+      secondsPer: 20
+    },
+    stats: { streak:0, correct:0, attempts:0 },
+    current: null,
+    timer: { id: null, endsAt: null }
+  };
+
+  function loadState(){
+    try{
+      const stats = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (stats && typeof stats === "object") state.stats = { ...state.stats, ...stats };
+    }catch{}
+    try{
+      const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+      if (settings && typeof settings === "object"){
+        state.settings = { ...state.settings, ...settings };
+        // sanitize
+        state.settings.diff = clamp(Number(state.settings.diff)||3, 1, 10);
+        state.settings.secondsPer = clamp(Number(state.settings.secondsPer)||20, 5, 120);
+      }
+    }catch{}
+  }
+  function saveStats(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.stats));
+  }
+  function saveSettings(){
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+  }
+
+  function updateStatsUI(){
+    $("streakVal").textContent = state.stats.streak;
+    $("correctVal").textContent = state.stats.correct;
+    $("attemptVal").textContent = state.stats.attempts;
+    const acc = state.stats.attempts ? Math.round(100 * state.stats.correct / state.stats.attempts) : 0;
+    $("accVal").textContent = acc + "%";
+  }
+
+  function updateHeaderPills(){
+    const modeName = state.settings.mode === "arith" ? "Arithmetic" :
+                     state.settings.mode === "alg" ? "Algebra" : "Mixed";
+    $("pillMode").textContent = "Mode: " + modeName;
+    $("pillDiff").textContent = `Difficulty: ${state.settings.diff}/10`;
+    $("pillTime").textContent = "Timer: " + (state.settings.timerOn ? "On" : "Off");
+  }
+
+  function showFeedback(kind, title, detail){
+    const box = $("feedbackBox");
+    box.className = "feedback show " + (kind === "good" ? "good" : "bad");
+    box.innerHTML = `<div><strong>${title}</strong></div>` + (detail ? `<div class="small">${detail}</div>` : "");
+  }
+  function clearFeedback(){
+    $("feedbackBox").className = "feedback";
+    $("feedbackBox").innerHTML = "";
+    $("hintBox").className = "hint";
+    $("hintBox").textContent = "";
+  }
+
+  // ------- Problem Generators -------
+  function difficultyToRange(diff){
+    // maps 1..10 -> operand sizes
+    const max = [10, 12, 20, 30, 50, 75, 100, 200, 500, 1000][diff-1];
+    const min = diff <= 2 ? 0 : diff <= 5 ? 1 : 2;
+    return { min, max };
+  }
+
+  function genArithmetic(){
+    const diff = state.settings.diff;
+    const {min, max} = difficultyToRange(diff);
+
+    let ops = [];
+    if (state.settings.ops.add) ops.push("add");
+    if (state.settings.ops.sub) ops.push("sub");
+    if (state.settings.ops.mul) ops.push("mul");
+    if (state.settings.ops.div) ops.push("div");
+    if (!ops.length) ops = ["add"]; // fallback
+
+    const op = choice(ops);
+
+    // scale multiplication/division smaller to keep sane
+    const mulMax = diff <= 3 ? 12 : diff <= 6 ? 25 : 40;
+    const divMax = diff <= 3 ? 12 : diff <= 6 ? 25 : 50;
+
+    let a,b, q, d, expr, ans, hint;
+
+    if (op === "add"){
+      a = randInt(min, max);
+      b = randInt(min, max);
+      ans = a + b;
+      expr = `${a} + ${b}`;
+      hint = `Add them: ${a} + ${b} = ${ans}.`;
+    } else if (op === "sub"){
+      a = randInt(min, max);
+      b = randInt(min, max);
+      if (!state.settings.allowNeg && b > a) [a,b] = [b,a];
+      ans = a - b;
+      expr = `${a} − ${b}`;
+      hint = `Subtract: ${a} − ${b} = ${fmtMinus(ans)}.`;
+    } else if (op === "mul"){
+      a = randInt(0, mulMax);
+      b = randInt(0, mulMax);
+      // add some bigger multipliers on high difficulty
+      if (diff >= 8) { a = randInt(10, mulMax); b = randInt(10, mulMax); }
+      ans = a * b;
+      expr = `${a} × ${b}`;
+      hint = `Multiply: ${a} × ${b} = ${ans}.`;
+    } else { // div
+      if (state.settings.onlyIntDiv){
+        d = randInt(2, Math.max(2, Math.min(divMax, 12 + diff*2)));
+        q = randInt(0, Math.max(2, Math.min(divMax, 12 + diff*5)));
+        a = d * q;
+        ans = q;
+        expr = `${a} ÷ ${d}`;
+        hint = `Since ${a} = ${d} × ${q}, ${a} ÷ ${d} = ${q}.`;
+      } else {
+        a = randInt(min, max);
+        d = randInt(2, Math.max(2, Math.min(divMax, 12 + diff*2)));
+        ans = a / d;
+        // Still require integer input for this app, so roundable mode off is discouraged.
+        // We'll format hint accordingly.
+        expr = `${a} ÷ ${d}`;
+        hint = `Divide: ${a} ÷ ${d} = ${ans} (this mode may not be an integer).`;
+      }
+    }
+
+    return {
+      kind: "arith",
+      prompt: expr,
+      answer: ans,
+      hint
+    };
+  }
+
+  function genAlgebra(){
+    const diff = state.settings.diff;
+    // Create integer-solution linear equations.
+    // Types increase with difficulty.
+    const allowNegSol = diff >= 5;
+    const x = randInt(allowNegSol ? -12 : 0, 12);
+
+    const aMax = diff <= 3 ? 6 : diff <= 6 ? 10 : 15;
+    const bMax = diff <= 3 ? 12 : diff <= 6 ? 25 : 60;
+
+    const a = randInt(2, aMax) * (diff >= 7 && Math.random() < 0.25 ? -1 : 1);
+    const b = randInt(-bMax, bMax);
+    const type = diff <= 3 ? "ax_plus_b_eq_c"
+               : diff <= 6 ? choice(["ax_plus_b_eq_c","ax_minus_b_eq_c","a_times_paren"])
+               : choice(["ax_plus_b_eq_c","a_times_paren","paren_over_k"]);
+
+    let prompt, answer, hint;
+
+    if (type === "ax_plus_b_eq_c"){
+      const c = a * x + b;
+      prompt = `${a}x${fmtSigned(b)} = ${c}`;
+      answer = x;
+      hint = [
+        `Solve ${a}x${fmtSigned(b)} = ${c}.`,
+        `1) Move the constant: ${a}x = ${c} ${b < 0 ? "+ " + Math.abs(b) : "− " + b}.`,
+        `2) Divide by ${a}: x = ${c - b} ÷ ${a} = ${x}.`
+      ].join("<br>");
+    } else if (type === "ax_minus_b_eq_c"){
+      // ensure it's really minus b in display form
+      const bb = Math.abs(b) || randInt(1, bMax);
+      const c = a * x - bb;
+      prompt = `${a}x − ${bb} = ${c}`;
+      answer = x;
+      hint = [
+        `Solve ${a}x − ${bb} = ${c}.`,
+        `1) Add ${bb} to both sides: ${a}x = ${c} + ${bb} = ${c + bb}.`,
+        `2) Divide by ${a}: x = ${(c + bb)} ÷ ${a} = ${x}.`
+      ].join("<br>");
+    } else if (type === "a_times_paren"){
+      // a(x + p) = c
+      const pMax = diff <= 6 ? 10 : 25;
+      const p = randInt(-pMax, pMax);
+      const c = a * (x + p);
+      const inside = p === 0 ? "x" : (p < 0 ? `x − ${Math.abs(p)}` : `x + ${p}`);
+      prompt = `${a}(${inside}) = ${c}`;
+      answer = x;
+      hint = [
+        `Solve ${a}(${inside}) = ${c}.`,
+        `1) Divide both sides by ${a}: ${inside} = ${c} ÷ ${a} = ${x + p}.`,
+        `2) Undo the +/−: x = ${fmtMinus(x + p)} ${p < 0 ? "+ " + Math.abs(p) : "− " + p} = ${x}.`
+      ].join("<br>");
+    } else { // paren_over_k: (x + p)/k = m
+      const k = randInt(2, diff <= 7 ? 6 : 10);
+      const p = randInt(-15, 15);
+      const m = randInt(-12, 12);
+      // Choose x from earlier, but force consistency for integer solution:
+      const xx = k * m - p;
+      prompt = `(${p === 0 ? "x" : (p < 0 ? `x − ${Math.abs(p)}` : `x + ${p}`)}) ÷ ${k} = ${m}`;
+      answer = xx;
+      hint = [
+        `Solve (${p === 0 ? "x" : (p < 0 ? `x − ${Math.abs(p)}` : `x + ${p}`)}) ÷ ${k} = ${m}.`,
+        `1) Multiply both sides by ${k}: ${p === 0 ? "x" : (p < 0 ? `x − ${Math.abs(p)}` : `x + ${p}`)} = ${k*m}.`,
+        `2) Undo the +/−: x = ${k*m} ${p < 0 ? " + " + Math.abs(p) : " − " + p} = ${xx}.`
+      ].join("<br>");
+    }
+
+    return {
+      kind: "alg",
+      prompt,
+      answer,
+      hint
+    };
+  }
+
+  function genProblem(){
+    const mode = state.settings.mode;
+    if (mode === "arith") return genArithmetic();
+    if (mode === "alg") return genAlgebra();
+    // mix
+    return Math.random() < 0.55 ? genArithmetic() : genAlgebra();
+  }
+
+  // ------- Timer -------
+  function stopTimer(){
+    if (state.timer.id) clearInterval(state.timer.id);
+    state.timer.id = null;
+    state.timer.endsAt = null;
+    $("timerPill").textContent = `⏱ ${state.settings.secondsPer}s`;
+  }
+  function startTimer(){
+    stopTimer();
+    if (!state.settings.timerOn) return;
+
+    state.timer.endsAt = Date.now() + (state.settings.secondsPer * 1000);
+    state.timer.id = setInterval(() => {
+      const ms = state.timer.endsAt - Date.now();
+      const s = Math.max(0, Math.ceil(ms / 1000));
+      $("timerPill").textContent = `⏱ ${s}s`;
+      if (s <= 0){
+        stopTimer();
+        // Time's up: count as attempt and reset streak
+        state.stats.attempts++;
+        state.stats.streak = 0;
+        saveStats();
+        updateStatsUI();
+        showFeedback("bad", "Time’s up ⏰", `Answer: <strong>${state.current.answer}</strong>`);
+      }
+    }, 200);
+  }
+
+  // ------- UI Actions -------
+  function renderProblem(p){
+    state.current = p;
+    clearFeedback();
+    $("problemText").textContent = p.kind === "arith" ? `${p.prompt} = ?` : `${p.prompt}    (solve for x)`;
+    $("answerInput").value = "";
+    $("answerInput").focus({ preventScroll: true });
+    startTimer();
+  }
+
+  function newProblem(){
+    renderProblem(genProblem());
+  }
+
+  function showHint(){
+    if (!state.current) return;
+    const hb = $("hintBox");
+    hb.className = "hint show";
+    hb.innerHTML = state.current.hint;
+  }
+
+  function checkAnswer(){
+    if (!state.current) return;
+
+    const val = safeParseNumber($("answerInput").value);
+    if (val === null){
+      showFeedback("bad", "Please enter an integer.", "Example: 12 or −3");
+      return;
+    }
+
+    // If timer is running, stop it on check.
+    stopTimer();
+
+    state.stats.attempts++;
+
+    const correct = Object.is(val, state.current.answer);
+
+    if (correct){
+      state.stats.correct++;
+      state.stats.streak++;
+      saveStats();
+      updateStatsUI();
+      showFeedback("good", "Correct ✅", `Nice! Next one?`);
+      // Auto-advance on correct (fast practice), but give tiny delay
+      setTimeout(() => newProblem(), 450);
+    } else {
+      state.stats.streak = 0;
+      saveStats();
+      updateStatsUI();
+      showFeedback("bad", "Not quite ❌", `Correct answer: <strong>${state.current.answer}</strong>`);
+    }
+  }
+
+  function revealAnswer(){
+    if (!state.current) return;
+    stopTimer();
+    showFeedback("bad", "Revealed 👀", `Answer: <strong>${state.current.answer}</strong>`);
+    showHint();
+  }
+
+  function syncSettingsToUI(){
+    $("modeSelect").value = state.settings.mode;
+    $("diffRange").value = state.settings.diff;
+
+    $("opAdd").checked = state.settings.ops.add;
+    $("opSub").checked = state.settings.ops.sub;
+    $("opMul").checked = state.settings.ops.mul;
+    $("opDiv").checked = state.settings.ops.div;
+
+    $("allowNeg").checked = state.settings.allowNeg;
+    $("onlyIntDiv").checked = state.settings.onlyIntDiv;
+
+    $("timerOn").checked = state.settings.timerOn;
+
+    // show/hide ops section based on mode
+    $("arithOps").style.opacity = (state.settings.mode === "alg") ? 0.45 : 1;
+    $("arithOps").style.pointerEvents = (state.settings.mode === "alg") ? "none" : "auto";
+
+    updateHeaderPills();
+    $("timerPill").textContent = `⏱ ${state.settings.secondsPer}s`;
+  }
+
+  function resetStats(){
+    state.stats = { streak:0, correct:0, attempts:0 };
+    saveStats();
+    updateStatsUI();
+    showFeedback("good", "Stats reset", "Fresh start!");
+  }
+
+  // ------- Wire up -------
+  function init(){
+    loadState();
+    syncSettingsToUI();
+    updateStatsUI();
+    updateHeaderPills();
+
+    $("btnNew").addEventListener("click", newProblem);
+    $("btnHint").addEventListener("click", showHint);
+    $("btnCheck").addEventListener("click", checkAnswer);
+    $("btnReveal").addEventListener("click", revealAnswer);
+    $("btnReset").addEventListener("click", resetStats);
+
+    $("modeSelect").addEventListener("change", (e) => {
+      state.settings.mode = e.target.value;
+      saveSettings();
+      syncSettingsToUI();
+      newProblem();
+    });
+
+    $("diffRange").addEventListener("input", (e) => {
+      state.settings.diff = clamp(Number(e.target.value)||3, 1, 10);
+      saveSettings();
+      syncSettingsToUI();
+      // do not force new problem on every drag; keep current.
+    });
+    $("diffRange").addEventListener("change", () => newProblem());
+
+    const updateOps = () => {
+      state.settings.ops = {
+        add: $("opAdd").checked,
+        sub: $("opSub").checked,
+        mul: $("opMul").checked,
+        div: $("opDiv").checked
+      };
+      // Must keep at least one
+      if (!state.settings.ops.add && !state.settings.ops.sub && !state.settings.ops.mul && !state.settings.ops.div){
+        state.settings.ops.add = true;
+        $("opAdd").checked = true;
+      }
+      saveSettings();
+      newProblem();
+    };
+    $("opAdd").addEventListener("change", updateOps);
+    $("opSub").addEventListener("change", updateOps);
+    $("opMul").addEventListener("change", updateOps);
+    $("opDiv").addEventListener("change", updateOps);
+
+    $("allowNeg").addEventListener("change", (e) => {
+      state.settings.allowNeg = !!e.target.checked;
+      saveSettings();
+      newProblem();
+    });
+    $("onlyIntDiv").addEventListener("change", (e) => {
+      state.settings.onlyIntDiv = !!e.target.checked;
+      saveSettings();
+      newProblem();
+    });
+
+    $("timerOn").addEventListener("change", (e) => {
+      state.settings.timerOn = !!e.target.checked;
+      saveSettings();
+      syncSettingsToUI();
+      newProblem();
+    });
+
+    $("answerInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkAnswer();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target && ["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)) {
+        // still allow shortcuts except when typing numbers
+        if (e.target.id === "answerInput") {
+          if (e.key.toLowerCase() === "h") showHint();
+          if (e.key.toLowerCase() === "r") revealAnswer();
+          if (e.key.toLowerCase() === "n") newProblem();
+        }
+        return;
+      }
+      const k = e.key.toLowerCase();
+      if (k === "n") newProblem();
+      if (k === "h") showHint();
+      if (k === "r") revealAnswer();
+    });
+
+    newProblem();
+  }
+
+  init();
+</script>
+</body>
+</html>
+
